@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravity Classes, Gamma 2, Greater Noida — Sample Demo</title>
+<meta name="description" content="Sample demo homepage for Gravity Classes, Gamma 2, Greater Noida. Class 6-12 coaching with JEE, NEET and CUET preparation.">
+<style>
+  :root{
+    --navy:#0b2a5b; --navy2:#123a7a; --blue:#1565d8; --sky:#e8f1fe;
+    --accent:#f59e0b; --accent2:#f97316; --green:#25d366; --green-d:#1da851;
+    --ink:#16233b; --muted:#5b6b85; --line:#e2e9f4; --bg:#f7faff; --card:#fff;
+    --radius:16px; --shadow:0 6px 24px rgba(11,42,91,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Sample note strip ---------- */
+  .sample-strip{
+    background:#fff7e6;border-bottom:1px solid #f3dfae;color:#7a5b00;
+    font-size:.82rem;text-align:center;padding:8px 14px;font-weight:600;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+  }
+  .header-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .logo{
+    width:44px;height:44px;flex:0 0 44px;border-radius:12px;
+    background:linear-gradient(135deg,var(--blue),var(--navy));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-weight:800;font-size:1.05rem;letter-spacing:.5px;
+  }
+  .brand{flex:1;min-width:0}
+  .brand h1{font-size:1rem;line-height:1.25;color:var(--navy)}
+  .brand p{font-size:.78rem;color:var(--muted)}
+  .demo-badge{
+    display:inline-block;background:var(--accent);color:#3d2c00;font-size:.62rem;
+    font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+    padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;
+  }
+  .header-actions{display:flex;gap:8px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.9rem;
+    padding:10px 16px;border-radius:999px;border:0;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-call{background:var(--navy);color:#fff}
+  .btn-wa{background:var(--green);color:#fff}
+  .btn-wa:hover{background:var(--green-d)}
+  .btn-accent{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    box-shadow:0 8px 20px rgba(249,115,22,.35);font-size:1rem;padding:14px 26px;
+  }
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:13px 24px;font-size:1rem}
+  .btn svg{width:17px;height:17px;flex:0 0 17px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--blue) 100%);
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;opacity:.16;background:#fff;
+  }
+  .hero::before{width:340px;height:340px;right:-120px;top:-140px}
+  .hero::after{width:220px;height:220px;left:-90px;bottom:-120px}
+  .hero-in{position:relative;z-index:1;padding:52px 0 58px;text-align:center}
+  .hero .pill{
+    display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);
+    padding:5px 14px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.4px;
+  }
+  .hero h2{font-size:2rem;line-height:1.2;margin:16px 0 12px;font-weight:800}
+  .hero h2 .hl{color:var(--accent)}
+  .hero p.lead{max-width:620px;margin:0 auto;color:#d7e6fb;font-size:1rem}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .hero-points{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;
+    font-size:.85rem;font-weight:600;color:#eaf2ff;
+  }
+  .hero-points span{background:rgba(255,255,255,.12);padding:6px 13px;border-radius:999px}
+
+  /* ---------- Sections ---------- */
+  section{padding:52px 0 8px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 30px}
+  .sec-head .tag{color:var(--blue);font-weight:800;font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase}
+  .sec-head h3{font-size:1.55rem;color:var(--navy);margin:6px 0 8px}
+  .sec-head p{color:var(--muted);font-size:.95rem}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .course{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+    transition:transform .18s ease;
+  }
+  .course:hover{transform:translateY(-4px)}
+  .course .icon{
+    width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;color:#fff;
+  }
+  .course h4{font-size:1.08rem;color:var(--navy)}
+  .course p{color:var(--muted);font-size:.9rem;flex:1}
+  .course .meta{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:12px;font-size:.85rem}
+  .course .dur{font-weight:700;color:var(--blue)}
+  .course .fees{color:var(--muted)}
+  .course a.enquire{font-weight:700;color:var(--accent2);font-size:.88rem}
+
+  /* ---------- Why us ---------- */
+  .why{background:var(--sky);margin-top:52px;padding:52px 0}
+  .why-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:620px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+  .why-card{background:#fff;border-radius:var(--radius);padding:24px 20px;text-align:center;box-shadow:var(--shadow)}
+  .why-card .icon{font-size:2rem;margin-bottom:10px}
+  .why-card h4{color:var(--navy);font-size:1.02rem;margin-bottom:6px}
+  .why-card p{color:var(--muted);font-size:.88rem}
+
+  /* ---------- Reviews (sample) ---------- */
+  .review{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .stars{color:var(--accent);letter-spacing:2px;font-size:1rem}
+  .review p{color:var(--ink);font-size:.93rem;margin:10px 0 14px}
+  .review .who{display:flex;align-items:center;gap:10px}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;flex:0 0 40px;color:#fff;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--blue),var(--navy));
+  }
+  .review .who b{display:block;font-size:.9rem;color:var(--navy)}
+  .review .who span{font-size:.78rem;color:var(--muted)}
+
+  /* ---------- Info + form ---------- */
+  .info-form{display:grid;grid-template-columns:1fr;gap:20px;padding-bottom:56px}
+  @media(min-width:860px){.info-form{grid-template-columns:1fr 1.15fr}}
+  .info-card{
+    background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;
+    border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+  }
+  .info-card h4{font-size:1.2rem;margin-bottom:18px}
+  .info-row{display:flex;gap:12px;margin-bottom:16px;font-size:.93rem}
+  .info-row .ic{font-size:1.15rem;flex:0 0 26px}
+  .info-row b{display:block;color:#fff}
+  .info-row span{color:#c9dbf5}
+  .info-card .btn{margin-top:6px}
+
+  .form-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);
+  }
+  .form-card h4{font-size:1.2rem;color:var(--navy);margin-bottom:4px}
+  .form-card>p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:700;font-size:.87rem;color:var(--navy);margin-bottom:6px}
+  .field input,.field select{
+    width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:1rem;font-family:inherit;background:#fbfdff;color:var(--ink);
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--blue);background:#fff}
+  .form-card .btn{width:100%;justify-content:center;font-size:1rem;padding:15px}
+  .form-note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+  .form-error{display:none;background:#fdecec;color:#a11;border-radius:10px;padding:10px 14px;font-size:.87rem;margin-bottom:14px;font-weight:600}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy);color:#c9dbf5;padding:36px 0 96px;text-align:center;font-size:.88rem}
+  footer b{color:#fff}
+  footer .foot-links{margin:12px 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  footer .foot-links a{color:#c9dbf5;font-weight:600}
+  footer .tiny{font-size:.76rem;color:#8fa8cc;margin-top:10px}
+
+  /* ---------- Floating WhatsApp ---------- */
+  .wa-float{
+    position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;
+    background:var(--green);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px rgba(29,168,81,.45);transition:transform .15s ease;
+  }
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media(max-width:560px){
+    .brand p{display:none}
+    .btn-call .btn-text{display:none}
+    .btn-call{padding:10px 13px}
+    .hero h2{font-size:1.65rem}
+    .hero-in{padding:42px 0 48px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Sample note strip: shown to the client -->
+<div class="sample-strip">This is a <b>sample design</b> prepared for Gravity Classes — your website will look just like this, with your courses and photos.</div>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap header-in">
+    <div class="logo">GC</div>
+    <div class="brand">
+      <h1>Gravity Classes<span class="demo-badge">Sample Demo</span></h1>
+      <p>Gamma 2, Greater Noida &middot; School &amp; Competitive Coaching</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn-call" href="tel:+917838699342" aria-label="Call now">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.4 21 3 13.6 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+        <span class="btn-text">Call Now</span>
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/917838699342?text=Hello!%20I%20want%20details%20about%20your%20courses." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap hero-in">
+    <span class="pill">&#127891; Class 6–12 &middot; JEE &middot; NEET &middot; CUET</span>
+    <h2>Strong Concepts, <span class="hl">Better Results</span><br>in Gamma 2, Greater Noida</h2>
+    <p class="lead">Coaching for Class 6–12 along with JEE, NEET and CUET preparation — clear concepts, regular practice and personal attention for every student.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-accent" href="#enquiry">Enquire Now</a>
+      <a class="btn btn-ghost" href="#courses">View Courses</a>
+    </div>
+    <div class="hero-points">
+      <span>&#10003; Small Batches</span>
+      <span>&#10003; Concept Clarity</span>
+      <span>&#10003; Doubt Support</span>
+      <span>&#10003; Morning &amp; Evening Batches</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COURSES ================= -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">Our Courses</div>
+      <h3>Popular Courses</h3>
+      <p>From school foundation to competitive entrance exams — enquire for fees and batch timings.</p>
+    </div>
+    <div class="grid">
+
+      <article class="course reveal">
+        <div class="icon" style="background:linear-gradient(135deg,#1565d8,#0b2a5b)">&#128218;</div>
+        <h4>Class 6–8 Foundation</h4>
+        <p>Strong basics in Maths, Science and English that make higher classes easier and build good study habits early.</p>
+        <div class="meta"><span class="dur">Full Session</span><span class="fees">Enquire for fees</span></div>
+        <a class="enquire" href="#enquiry" data-course="Class 6–8 Foundation">Enquire Now &rarr;</a>
+      </article>
+
+      <article class="course reveal">
+        <div class="icon" style="background:linear-gradient(135deg,#0891b2,#155e75)">&#128214;</div>
+        <h4>Class 9–10 Board Preparation</h4>
+        <p>Complete board exam preparation with chapter-wise practice, revision and doubt-clearing sessions.</p>
+        <div class="meta"><span class="dur">Full Session</span><span class="fees">Enquire for fees</span></div>
+        <a class="enquire" href="#enquiry" data-course="Class 9–10 Board Preparation">Enquire Now &rarr;</a>
+      </article>
+
+      <article class="course reveal">
+        <div class="icon" style="background:linear-gradient(135deg,#7c3aed,#4c1d95)">&#128300;</div>
+        <h4>Class 11–12 Science / Commerce</h4>
+        <p>In-depth subject coaching for Class 11 and 12 students, aligned with board exams and future entrance goals.</p>
+        <div class="meta"><span class="dur">Full Session</span><span class="fees">Enquire for fees</span></div>
+        <a class="enquire" href="#enquiry" data-course="Class 11–12 Science / Commerce">Enquire Now &rarr;</a>
+      </article>
+
+      <article class="course reveal">
+        <div class="icon" style="background:linear-gradient(135deg,#f59e0b,#b45309)">&#128640;</div>
+        <h4>JEE Preparation</h4>
+        <p>Focused preparation for JEE with strong Physics, Chemistry and Maths concepts and regular problem practice.</p>
+        <div class="meta"><span class="dur">Entrance Preparation</span><span class="fees">Enquire for fees</span></div>
+        <a class="enquire" href="#enquiry" data-course="JEE Preparation">Enquire Now &rarr;</a>
+      </article>
+
+      <article class="course reveal">
+        <div class="icon" style="background:linear-gradient(135deg,#0e9f6e,#065f46)">&#129658;</div>
+        <h4>NEET Preparation</h4>
+        <p>NEET preparation covering Physics, Chemistry and Biology with concept clarity and exam-oriented practice.</p>
+        <div class="meta"><span class="dur">Entrance Preparation</span><span class="fees">Enquire for fees</span></div>
+        <a class="enquire" href="#enquiry" data-course="NEET Preparation">Enquire Now &rarr;</a>
+      </article>
+
+      <article class="course reveal">
+        <div class="icon" style="background:linear-gradient(135deg,#ec4899,#9d174d)">&#127891;</div>
+        <h4>CUET Preparation</h4>
+        <p>CUET preparation for university admissions — subject concepts, practice questions and exam strategy.</p>
+        <div class="meta"><span class="dur">Entrance Preparation</span><span class="fees">Enquire for fees</span></div>
+        <a class="enquire" href="#enquiry" data-course="CUET Preparation">Enquire Now &rarr;</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<div class="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">Why Choose Us</div>
+      <h3>Why Learn With Us?</h3>
+      <p>A learning environment where every student gets attention.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="icon">&#128101;</div>
+        <h4>Small Batches</h4>
+        <p>Few students in every batch, so the teacher can give attention to every student.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">&#128161;</div>
+        <h4>Concept Clarity</h4>
+        <p>Topics are taught from the basics, so students understand instead of only memorising.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">&#10067;</div>
+        <h4>Doubt Support</h4>
+        <p>Students can ask doubts freely and get them cleared before moving to the next topic.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">&#127919;</div>
+        <h4>Board + Entrance Focus</h4>
+        <p>School studies and competitive exam preparation move together, in one place.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= STUDENT REVIEWS (SAMPLE) ================= -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">Student Reviews</div>
+      <h3>What Our Students Say</h3>
+      <p>These are sample reviews — your real website will feature your students' actual reviews and results.</p>
+    </div>
+    <div class="grid">
+      <article class="review reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;A sample review will go here — for example, what a student learned from the course and how it helped them.&rdquo;</p>
+        <div class="who"><div class="avatar">S</div><div><b>Student Review (Sample)</b><span>Course name here</span></div></div>
+      </article>
+      <article class="review reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;A second sample review — a student's words about the teaching style, practical training or results.&rdquo;</p>
+        <div class="who"><div class="avatar">S</div><div><b>Student Review (Sample)</b><span>Course name here</span></div></div>
+      </article>
+      <article class="review reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;A third sample review — a happy message about board results, getting a job or receiving a certificate.&rdquo;</p>
+        <div class="who"><div class="avatar">S</div><div><b>Student Review (Sample)</b><span>Course name here</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMINGS / ADDRESS + ENQUIRY FORM ================= -->
+<section id="enquiry">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">Admission Enquiry</div>
+      <h3>Fill the Form to Enquire</h3>
+      <p>As soon as you submit, your enquiry goes straight to the institute's WhatsApp.</p>
+    </div>
+    <div class="info-form">
+
+      <div class="info-card reveal">
+        <h4>Institute Information</h4>
+        <div class="info-row">
+          <div class="ic">&#128205;</div>
+          <div><b>Address</b><span>NS-19, Gamma 2 (G-Block)<br>Greater Noida, Uttar Pradesh</span></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">&#128337;</div>
+          <div><b>Timings</b><span>Morning and evening batches<br>Call for batch timings</span></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">&#128222;</div>
+          <div><b>Call / WhatsApp</b><span>+91 78386 99342</span></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">&#127891;</div>
+          <div><b>Admission Enquiry</b><span>Call or WhatsApp us for course details, fees and batch timings.</span></div>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/917838699342?text=Hello!%20I%20want%20details%20about%20your%20courses." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+
+      <div class="form-card reveal">
+        <h4>Enquiry Form</h4>
+        <p>Just your name, mobile number and chosen course — that's it.</p>
+        <div class="form-error" id="formError"></div>
+        <form id="enquiryForm" novalidate>
+          <div class="field">
+            <label for="fName">Your Name *</label>
+            <input id="fName" type="text" placeholder="e.g. Rahul Kumar" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="fPhone">Mobile Number *</label>
+            <input id="fPhone" type="tel" placeholder="10-digit mobile number" maxlength="13" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="fCourse">Which Course Do You Want? *</label>
+            <select id="fCourse">
+              <option value="">— Select a course —</option>
+              <option>Class 6–8 Foundation</option>
+              <option>Class 9–10 Board Preparation</option>
+              <option>Class 11–12 Science / Commerce</option>
+              <option>JEE Preparation</option>
+              <option>NEET Preparation</option>
+              <option>CUET Preparation</option>
+              <option>Not decided yet</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+            Send Enquiry on WhatsApp
+          </button>
+          <p class="form-note">WhatsApp will open with your message ready — just press Send.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <b>Gravity Classes</b> <span class="demo-badge">Sample Demo</span>
+    <div class="foot-links">
+      <a href="#courses">Courses</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#enquiry">Admission Enquiry</a>
+      <a href="tel:+917838699342">Call Now</a>
+    </div>
+    <div>NS-19, Gamma 2 (G-Block), Greater Noida, Uttar Pradesh &middot; Morning and evening batches — call for timings</div>
+    <div class="tiny">This is a sample/demo design prepared for Gravity Classes. The final website will carry your confirmed courses, timings and photos.</div>
+  </div>
+</footer>
+<!-- Floating WhatsApp button -->
+<a class="wa-float" href="https://wa.me/917838699342?text=Hello!%20I%20want%20details%20about%20your%20courses." target="_blank" rel="noopener" aria-label="Message on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+</a>
+
+<script>
+  // Institute WhatsApp number (public listing)
+  var INSTITUTE_WHATSAPP = "917838699342";
+
+  // Clicking "Enquire Now" on a course card selects that course in the form
+  document.querySelectorAll("[data-course]").forEach(function(link){
+    link.addEventListener("click", function(){
+      var course = link.getAttribute("data-course");
+      var select = document.getElementById("fCourse");
+      for (var i = 0; i < select.options.length; i++){
+        if (select.options[i].text === course){ select.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  // Enquiry form -> WhatsApp message
+  document.getElementById("enquiryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name   = document.getElementById("fName").value.trim();
+    var phone  = document.getElementById("fPhone").value.replace(/\D/g, "");
+    var course = document.getElementById("fCourse").value;
+    var err    = document.getElementById("formError");
+
+    function showError(msg){
+      err.textContent = msg;
+      err.style.display = "block";
+      err.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    if (!name){ showError("Please enter your name."); return; }
+    if (phone.length === 12 && phone.indexOf("91") === 0){ phone = phone.slice(2); }
+    if (phone.length !== 10){ showError("Please enter a valid 10-digit mobile number."); return; }
+    if (!course){ showError("Please select a course."); return; }
+    err.style.display = "none";
+
+    var msg = "Hello! My name is " + name + ".\n"
+            + "I want details about the \"" + course + "\" course.\n"
+            + "My mobile number: " + phone;
+    window.open("https://wa.me/" + INSTITUTE_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  });
+
+  // Light reveal animation on scroll
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+</script>
+</body>
+</html>
